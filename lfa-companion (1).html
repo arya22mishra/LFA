@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>LFA Companion — Shikshagraha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  /* Electric blue / coral / lime palette */
+  --blue:       #1A6BF0;
+  --blue-dk:    #1050C8;
+  --blue-lt:    #EBF1FF;
+  --blue-mid:   #2D5BE3;
+  --coral:      #F04E3A;
+  --coral-dk:   #C8331F;
+  --coral-lt:   #FFF0EE;
+  --lime:       #3DBD72;
+  --lime-dk:    #28945A;
+  --lime-lt:    #EAFAF1;
+  --amber:      #F0A500;
+  --amber-lt:   #FFF8E6;
+  --ink:        #0D1117;
+  --ink2:       #1E2530;
+  --mid:        #4A5568;
+  --muted:      #8896AA;
+  --parchment:  #F6F8FC;
+  --cream:      #FFFFFF;
+  --border:     #DDE3EE;
+  --good:       #3DBD72;
+  --warn:       #D08000;
+  --bad:        #D63030;
+  --info:       #1A6BF0;
+  --r:          12px;
+  --serif:      'Fraunces', Georgia, serif;
+  --sans:       'DM Sans', sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--sans);
+  background: var(--parchment);
+  color: var(--ink);
+  min-height: 100vh;
+  font-size: 15px;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+/* ─── DECORATIVE BACKGROUND ─── */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 900px 600px at 80% -10%, rgba(26,107,240,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 600px 400px at -5% 60%, rgba(61,189,114,0.06) 0%, transparent 55%),
+    radial-gradient(ellipse 500px 500px at 110% 90%, rgba(240,78,58,0.05) 0%, transparent 60%);
+}
+body > * { position: relative; z-index: 1; }
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  background: rgba(246,248,252,0.94);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(221,227,238,0.8);
+  height: 64px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 48px;
+}
+.nav-brand { display: flex; align-items: center; gap: 14px; }
+.nav-mark {
+  width: 38px; height: 38px; border-radius: 10px;
+  background: linear-gradient(135deg, var(--blue), var(--blue-dk));
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--serif); font-size: 18px; color: #fff; font-weight: 700;
+  box-shadow: 0 4px 14px rgba(26,107,240,0.35);
+}
+.nav-name { font-family: var(--serif); font-size: 18px; color: var(--ink); letter-spacing: -0.2px; font-weight: 600; }
+.nav-name span { color: var(--blue); }
+.nav-tag { font-size: 11px; color: var(--muted); letter-spacing: 0.05em; margin-top: -2px; }
+.nav-cta {
+  background: linear-gradient(135deg, var(--blue), var(--blue-dk));
+  color: #fff;
+  border: none; border-radius: 8px;
+  padding: 9px 22px; font-size: 13px; font-weight: 600;
+  cursor: pointer; font-family: var(--sans);
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 16px rgba(26,107,240,0.3);
+}
+.nav-cta:hover { transform: translateY(-1px); box-shadow: 0 6px 22px rgba(26,107,240,0.4); }
+
+/* ─── HERO ─── */
+.hero {
+  padding: 116px 48px 80px;
+  max-width: 1040px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 360px; gap: 64px; align-items: center;
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--blue); margin-bottom: 22px;
+  background: var(--blue-lt); padding: 6px 14px; border-radius: 40px;
+  border: 1px solid rgba(26,107,240,0.2);
+}
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(40px, 5vw, 60px);
+  line-height: 1.06;
+  color: var(--ink);
+  margin-bottom: 24px;
+  letter-spacing: -1px;
+  font-weight: 700;
+}
+.hero h1 em { font-style: italic; color: var(--coral); font-weight: 600; }
+.hero-body {
+  font-size: 16px; color: var(--mid);
+  font-weight: 300; line-height: 1.8;
+  margin-bottom: 38px;
+}
+.hero-body strong { color: var(--ink2); font-weight: 600; }
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: linear-gradient(135deg, var(--blue), var(--blue-dk));
+  color: #fff;
+  border: none; border-radius: 10px;
+  padding: 14px 30px; font-size: 14px; font-weight: 600;
+  cursor: pointer; font-family: var(--sans);
+  transition: transform 0.2s, box-shadow 0.2s;
+  text-decoration: none;
+  box-shadow: 0 6px 22px rgba(26,107,240,0.3);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(26,107,240,0.4); }
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: transparent; color: var(--ink2);
+  border: 2px solid var(--border); border-radius: 10px;
+  padding: 12px 24px; font-size: 14px; font-weight: 500;
+  cursor: pointer; font-family: var(--sans);
+  transition: border-color 0.2s, background 0.2s, color 0.2s;
+  text-decoration: none;
+}
+.btn-secondary:hover { border-color: var(--blue); background: var(--blue-lt); color: var(--blue-dk); }
+
+/* Hero card */
+.hero-card {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 32px 28px;
+  box-shadow: 0 8px 48px rgba(20,17,12,0.1), 0 2px 8px rgba(20,17,12,0.05);
+  position: relative; overflow: hidden;
+}
+.hero-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, var(--blue), var(--coral), var(--lime), var(--amber), var(--blue-dk));
+}
+.hero-card-title {
+  font-family: var(--serif); font-size: 14px; color: var(--ink2);
+  font-style: italic; margin-bottom: 20px;
+  padding-bottom: 14px; border-bottom: 1px solid var(--border);
+  font-weight: 600;
+}
+.lfa-element {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(221,227,238,0.7);
+}
+.lfa-element:last-child { border-bottom: none; }
+.le-dot {
+  width: 28px; height: 28px; border-radius: 8px;
+  flex-shrink: 0; margin-top: 2px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px;
+}
+.le-name { font-size: 13px; font-weight: 600; color: var(--ink2); }
+.le-desc { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+/* ─── PHILOSOPHY STRIP ─── */
+.philosophy {
+  background: linear-gradient(135deg, #0A1628 0%, #0D2040 50%, #0A1E35 100%);
+  padding: 72px 48px;
+  position: relative; overflow: hidden;
+}
+.philosophy::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 600px 400px at 20% 50%, rgba(26,107,240,0.15) 0%, transparent 60%),
+    radial-gradient(ellipse 400px 400px at 80% 80%, rgba(61,189,114,0.1) 0%, transparent 60%);
+  pointer-events: none;
+}
+.philosophy::after {
+  content: '"';
+  font-family: var(--serif); font-size: 320px; font-weight: 700;
+  color: rgba(255,255,255,0.025);
+  position: absolute; top: -80px; left: 10px;
+  line-height: 1; pointer-events: none;
+}
+.philosophy-inner {
+  max-width: 900px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start;
+  position: relative; z-index: 1;
+}
+.philosophy-quote {
+  font-family: var(--serif); font-size: 30px; font-style: italic;
+  color: #fff; line-height: 1.3; font-weight: 400;
+}
+.philosophy-quote span {
+  background: linear-gradient(135deg, var(--coral), var(--amber));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.philosophy-body { color: rgba(255,255,255,0.6); font-size: 14px; line-height: 1.85; }
+.philosophy-body p + p { margin-top: 16px; }
+.philosophy-body strong { color: rgba(255,255,255,0.9); }
+
+/* ─── HOW IT WORKS ─── */
+.how-section {
+  max-width: 1040px; margin: 0 auto;
+  padding: 80px 48px;
+}
+.section-label {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--saffron); margin-bottom: 12px;
+  display: flex; align-items: center; gap: 10px;
+}
+.section-label::before {
+  content: ''; display: inline-block;
+  width: 24px; height: 2px;
+  background: linear-gradient(90deg, var(--saffron), var(--mango));
+  border-radius: 2px;
+}
+.section-title {
+  font-family: var(--serif); font-size: 36px; color: var(--ink);
+  letter-spacing: -0.5px; margin-bottom: 10px; font-weight: 700;
+}
+.section-sub { font-size: 15px; color: var(--mid); font-weight: 300; margin-bottom: 44px; }
+.steps {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+}
+.step {
+  background: var(--cream); border: 1px solid var(--border);
+  border-radius: 16px; padding: 28px 22px;
+  position: relative; overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.step:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(20,17,12,0.1); }
+.step:nth-child(1) { border-top: 3px solid var(--saffron); }
+.step:nth-child(2) { border-top: 3px solid var(--teal); }
+.step:nth-child(3) { border-top: 3px solid var(--sky); }
+.step:nth-child(4) { border-top: 3px solid var(--violet); }
+.step::after {
+  content: attr(data-n);
+  font-family: var(--serif); font-size: 72px; font-weight: 700;
+  color: rgba(20,17,12,0.04);
+  position: absolute; top: -12px; right: 8px;
+  line-height: 1; pointer-events: none;
+}
+.step-n {
+  font-family: var(--serif); font-size: 12px;
+  font-weight: 600; margin-bottom: 12px;
+  letter-spacing: 0.05em;
+}
+.step:nth-child(1) .step-n { color: var(--saffron); }
+.step:nth-child(2) .step-n { color: var(--teal); }
+.step:nth-child(3) .step-n { color: var(--sky); }
+.step:nth-child(4) .step-n { color: var(--violet); }
+.step h4 { font-size: 14px; font-weight: 600; color: var(--ink2); margin-bottom: 8px; }
+.step p { font-size: 13px; color: var(--mid); line-height: 1.6; }
+
+/* ─── MAIN TOOL ─── */
+.tool-wrap {
+  max-width: 1040px; margin: 0 auto;
+  padding: 0 48px 120px;
+}
+.tool-top {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  flex-wrap: wrap; gap: 16px;
+  margin-bottom: 36px;
+  padding-bottom: 28px; border-bottom: 2px solid var(--border);
+}
+.tool-top-left h2 { font-family: var(--serif); font-size: 34px; color: var(--ink); letter-spacing: -0.5px; font-weight: 700; }
+.tool-top-left p { font-size: 14px; color: var(--mid); margin-top: 6px; }
+.prog-wrap { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.prog-label { font-size: 12px; color: var(--muted); font-weight: 500; }
+.prog-bar {
+  width: 240px; height: 6px;
+  background: var(--border); border-radius: 3px; overflow: hidden;
+}
+.prog-fill {
+  height: 100%; border-radius: 3px;
+  background: linear-gradient(90deg, var(--saffron), var(--mango), var(--teal));
+  transition: width 0.5s ease;
+}
+
+/* ─── ACCORDION ─── */
+.acc {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  margin-bottom: 14px;
+  overflow: hidden;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.acc:hover { box-shadow: 0 4px 28px rgba(20,17,12,0.08); }
+.acc-head {
+  padding: 20px 26px;
+  display: flex; align-items: center; gap: 16px;
+  cursor: pointer; user-select: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s, background 0.2s;
+}
+.acc-head:hover { background: rgba(232,84,26,0.02); }
+.acc.open .acc-head { border-bottom-color: var(--border); }
+.acc-icon {
+  width: 42px; height: 42px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 19px; flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(20,17,12,0.08);
+}
+.acc-meta { flex: 1; }
+.acc-meta h3 { font-size: 15px; font-weight: 600; color: var(--ink2); }
+.acc-meta p { font-size: 12px; color: var(--muted); margin-top: 3px; }
+.acc-toggle { font-size: 20px; color: var(--muted); transition: transform 0.3s; }
+.acc.open .acc-toggle { transform: rotate(180deg); }
+.acc-status {
+  font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 20px;
+  letter-spacing: 0.04em;
+}
+
+.acc-body { padding: 32px 26px; display: none; }
+.acc.open .acc-body { display: block; animation: fadeUp 0.2s ease; }
+
+/* ─── FIELDS ─── */
+.field { margin-bottom: 24px; }
+.field:last-of-type { margin-bottom: 0; }
+.field-label {
+  font-size: 11px; font-weight: 700; color: var(--mid);
+  letter-spacing: 0.08em; text-transform: uppercase;
+  margin-bottom: 7px; display: flex; align-items: center; gap: 8px;
+}
+.field-hint {
+  font-size: 12px; color: var(--muted);
+  margin-bottom: 10px; font-style: italic; line-height: 1.55;
+}
+.field textarea, .field input[type=text] {
+  width: 100%;
+  background: var(--parchment);
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-family: var(--sans); font-size: 14px;
+  color: var(--ink); resize: vertical;
+  min-height: 80px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none; line-height: 1.65;
+}
+.field input[type=text] { min-height: unset; height: 44px; resize: none; }
+.field textarea:focus, .field input:focus {
+  border-color: var(--saffron);
+  box-shadow: 0 0 0 4px rgba(232,84,26,0.1);
+  background: #fff;
+}
+.field textarea.has-good { border-color: var(--good); }
+.field textarea.has-warn { border-color: var(--warn); }
+.field textarea.has-error { border-color: var(--bad); }
+
+/* ─── FEEDBACK ─── */
+.fb {
+  margin-top: 10px; padding: 12px 16px; border-radius: 10px;
+  font-size: 13px; line-height: 1.65;
+  display: none; gap: 10px; align-items: flex-start;
+  animation: fadeUp 0.25s ease;
+}
+.fb.show { display: flex; }
+.fb-icon { flex-shrink: 0; font-size: 14px; margin-top: 1px; }
+.fb.good { background: rgba(14,138,115,0.09); color: #094F41; border-left: 3px solid var(--teal); }
+.fb.warn { background: rgba(179,98,0,0.09); color: #5C3800; border-left: 3px solid var(--warn); }
+.fb.error { background: rgba(176,28,28,0.09); color: #5A0000; border-left: 3px solid var(--bad); }
+.fb.info { background: rgba(27,95,173,0.09); color: #0F2C4A; border-left: 3px solid var(--sky); }
+@keyframes fadeUp { from { opacity:0; transform:translateY(-5px); } to { opacity:1; transform:translateY(0); } }
+
+/* ─── CHECK BTN ─── */
+.check-btn {
+  margin-top: 24px;
+  background: var(--ink); color: #fff;
+  border: none; border-radius: 9px;
+  padding: 11px 24px; font-size: 13px; font-weight: 600;
+  cursor: pointer; font-family: var(--sans);
+  transition: opacity 0.2s, transform 0.15s, background 0.2s;
+}
+.check-btn:hover { background: var(--saffron); transform: translateY(-1px); }
+
+/* ─── CHECKLIST GRID ─── */
+.checklist-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px;
+}
+.check-item {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--parchment); border: 2px solid var(--border);
+  border-radius: 10px; padding: 12px 16px; cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, transform 0.15s;
+  font-size: 13px; color: var(--ink2); font-weight: 500;
+  user-select: none;
+}
+.check-item:hover { border-color: var(--saffron); background: var(--saffron-lt); transform: translateY(-1px); }
+.check-item.checked {
+  background: var(--teal-lt); border-color: var(--teal); color: #094F41;
+}
+.check-box {
+  width: 20px; height: 20px; border-radius: 6px;
+  border: 2px solid var(--border); flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; transition: all 0.2s;
+}
+.check-item.checked .check-box {
+  background: var(--teal); border-color: var(--teal); color: #fff;
+}
+
+/* ─── SCORE PANEL ─── */
+.score-panel {
+  background: linear-gradient(135deg, #1A120A 0%, #0F1F18 50%, #0D1528 100%);
+  border-radius: 20px; padding: 48px;
+  color: #fff; display: none;
+  margin-top: 36px;
+  animation: fadeUp 0.4s ease;
+  position: relative; overflow: hidden;
+}
+.score-panel::before {
+  content: '';
+  position: absolute; top: -100px; right: -100px;
+  width: 350px; height: 350px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(232,84,26,0.18) 0%, transparent 70%);
+  pointer-events: none;
+}
+.score-panel::after {
+  content: '';
+  position: absolute; bottom: -80px; left: -60px;
+  width: 300px; height: 300px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(14,138,115,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.score-panel.show { display: block; }
+.score-top {
+  display: flex; align-items: center; gap: 40px;
+  flex-wrap: wrap; margin-bottom: 36px;
+  position: relative; z-index: 1;
+}
+.score-ring {
+  width: 110px; height: 110px; border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.15);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  background: rgba(255,255,255,0.06);
+  box-shadow: 0 0 40px rgba(232,84,26,0.2);
+}
+.score-n { font-family: var(--serif); font-size: 42px; line-height: 1; color: #fff; font-weight: 700; }
+.score-d { font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 2px; }
+.score-right { position: relative; z-index: 1; }
+.score-right h2 { font-family: var(--serif); font-size: 28px; margin-bottom: 10px; letter-spacing: -0.3px; }
+.score-right p { color: rgba(255,255,255,0.55); font-size: 14px; line-height: 1.75; max-width: 480px; }
+.score-badge {
+  display: inline-block; font-size: 11px; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 5px 14px; border-radius: 20px; margin-bottom: 14px;
+}
+.badge-champion { background: rgba(14,138,115,0.3); color: #7FEAD0; border: 1px solid rgba(14,138,115,0.5); }
+.badge-practitioner { background: rgba(245,166,35,0.2); color: #FFD580; border: 1px solid rgba(245,166,35,0.4); }
+.badge-beginner { background: rgba(214,38,90,0.2); color: #FFB0C8; border: 1px solid rgba(214,38,90,0.4); }
+
+.score-breakdown {
+  display: flex; flex-direction: column; gap: 8px;
+  margin-bottom: 32px;
+  position: relative; z-index: 1;
+}
+.si {
+  display: flex; align-items: center; gap: 14px;
+  background: rgba(255,255,255,0.06); border-radius: 10px;
+  padding: 11px 16px; font-size: 13px;
+  border: 1px solid rgba(255,255,255,0.07);
+  transition: background 0.2s;
+}
+.si:hover { background: rgba(255,255,255,0.09); }
+.si-label { flex: 1; color: rgba(255,255,255,0.75); }
+.si-val { font-size: 12px; font-weight: 700; }
+.si-ok { color: #7FEAD0; }
+.si-warn { color: #FFD580; }
+.si-bad { color: #FFB0B0; }
+
+.score-actions { display: flex; gap: 14px; flex-wrap: wrap; position: relative; z-index: 1; }
+.btn-restart {
+  background: rgba(255,255,255,0.1); color: #fff;
+  border: 1px solid rgba(255,255,255,0.2); border-radius: 10px;
+  padding: 11px 24px; font-size: 13px; font-weight: 600;
+  cursor: pointer; font-family: var(--sans); transition: background 0.2s;
+}
+.btn-restart:hover { background: rgba(255,255,255,0.18); }
+.btn-export {
+  background: linear-gradient(135deg, var(--saffron), var(--saffron-dk)); color: #fff;
+  border: none; border-radius: 10px;
+  padding: 11px 24px; font-size: 13px; font-weight: 600;
+  cursor: pointer; font-family: var(--sans); transition: opacity 0.2s, transform 0.15s;
+  box-shadow: 0 4px 16px rgba(232,84,26,0.35);
+}
+.btn-export:hover { opacity: 0.88; transform: translateY(-1px); }
+
+/* ─── AI SECTION ─── */
+.ai-banner {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(14,138,115,0.3);
+  border-radius: 14px; padding: 28px;
+  display: flex; align-items: flex-start; gap: 18px;
+  margin-top: 32px;
+  position: relative; z-index: 1;
+}
+.ai-icon {
+  width: 44px; height: 44px; border-radius: 12px;
+  background: linear-gradient(135deg, rgba(14,138,115,0.5), rgba(14,138,115,0.25));
+  border: 1px solid rgba(14,138,115,0.5);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; flex-shrink: 0;
+}
+.ai-body h4 { font-size: 15px; font-weight: 600; color: #7FEAD0; margin-bottom: 6px; font-family: var(--serif); }
+.ai-body p { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.7; }
+.ai-result {
+  margin-top: 18px; padding: 16px 18px; border-radius: 10px;
+  background: rgba(255,255,255,0.05);
+  font-size: 13px; color: rgba(255,255,255,0.8);
+  line-height: 1.75; display: none;
+  border-left: 3px solid var(--teal);
+}
+.ai-result.show { display: block; animation: fadeUp 0.3s ease; }
+.btn-ai {
+  margin-top: 16px;
+  background: rgba(14,138,115,0.35); color: #7FEAD0;
+  border: 1px solid rgba(14,138,115,0.5); border-radius: 9px;
+  padding: 10px 20px; font-size: 12px; font-weight: 700;
+  cursor: pointer; font-family: var(--sans); transition: background 0.2s, transform 0.15s;
+  letter-spacing: 0.02em;
+}
+.btn-ai:hover { background: rgba(14,138,115,0.55); transform: translateY(-1px); }
+.btn-ai:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+/* ─── TOOLTIP ─── */
+.tip { position: relative; display: inline-block; }
+.tip-trigger {
+  width: 18px; height: 18px; border-radius: 50%;
+  background: var(--border); color: var(--mid);
+  font-size: 10px; font-weight: 700; border: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: default; transition: background 0.2s;
+}
+.tip-trigger:hover { background: var(--saffron-lt); color: var(--saffron); }
+.tip-box {
+  display: none; position: absolute; bottom: calc(100% + 8px); left: 50%;
+  transform: translateX(-50%);
+  background: var(--ink); color: #fff; font-size: 12px; line-height: 1.55;
+  font-weight: 400; padding: 10px 14px; border-radius: 8px;
+  width: 240px; z-index: 10;
+  white-space: normal; font-family: var(--sans);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+}
+.tip:hover .tip-box { display: block; animation: fadeUp 0.15s ease; }
+
+/* ─── SECTION DIVIDER ─── */
+.section-divider {
+  height: 1px; background: linear-gradient(90deg, transparent, var(--border), transparent);
+  margin: 0;
+}
+
+/* ─── COMPLETENESS SECTION ─── */
+.completeness-wrap {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px 26px;
+  margin: 32px 0 24px;
+}
+.completeness-header {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 8px;
+}
+.completeness-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--teal), var(--sky));
+}
+
+/* ─── GENERATE SCORE BLOCK ─── */
+.generate-block {
+  text-align: center; margin: 44px 0;
+  padding: 40px;
+  background: linear-gradient(135deg, var(--saffron-lt), rgba(245,166,35,0.12), rgba(14,138,115,0.08));
+  border-radius: 20px;
+  border: 1px solid rgba(232,84,26,0.15);
+}
+.generate-block p {
+  font-size: 14px; color: var(--mid); margin-bottom: 20px;
+}
+
+/* ─── FOOTER ─── */
+footer {
+  background: linear-gradient(135deg, #14110C 0%, #0F1F18 100%);
+  padding: 48px;
+  text-align: center;
+  position: relative; overflow: hidden;
+}
+footer::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--saffron), var(--mango), var(--teal), var(--sky), var(--violet));
+}
+.footer-brand {
+  font-family: var(--serif); font-size: 24px; color: rgba(255,255,255,0.9);
+  font-style: italic; margin-bottom: 10px; font-weight: 600;
+}
+.footer-sub { font-size: 13px; color: rgba(255,255,255,0.35); line-height: 1.9; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 760px) {
+  nav { padding: 0 20px; }
+  .hero { grid-template-columns: 1fr; padding: 100px 20px 60px; }
+  .hero-card { display: none; }
+  .philosophy-inner { grid-template-columns: 1fr; gap: 28px; }
+  .philosophy { padding: 52px 20px; }
+  .how-section { padding: 52px 20px; }
+  .steps { grid-template-columns: 1fr 1fr; }
+  .tool-wrap { padding: 0 20px 80px; }
+  .checklist-grid { grid-template-columns: 1fr; }
+  .score-top { flex-direction: column; gap: 24px; }
+  .score-panel { padding: 28px 20px; }
+  footer { padding: 40px 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <div class="nav-mark">S</div>
+    <div>
+      <div class="nav-name">LFA <span>Companion</span></div>
+      <div class="nav-tag">by Shikshagraha</div>
+    </div>
+  </div>
+  <button class="nav-cta" onclick="document.getElementById('tool').scrollIntoView({behavior:'smooth'})">Start the Diagnostic ↓</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">✦ For NGOs &amp; Programme Teams</div>
+    <h1>Your LFA is the<br/><em>backbone</em> of your<br/>programme.</h1>
+    <p class="hero-body">
+      Before the first training happens, before a single school is visited — the Logical Framework Analysis is where your programme's logic lives. <strong>The more precise your LFA, the more faithfully your vision can travel</strong> from state to district to classroom — without losing its intent.
+      <br/><br/>
+      This companion supports you at every stage of building a strong LFA — even when Shikshagraha isn't in the room with you.
+    </p>
+    <div class="hero-actions">
+      <a href="#tool" class="btn-primary">Run the Diagnostic →</a>
+      <a href="#why" class="btn-secondary">Why this matters</a>
+    </div>
+  </div>
+  <div class="hero-card">
+    <div class="hero-card-title">A complete LFA has 7 elements</div>
+    <div class="lfa-element">
+      <div class="le-dot" style="background:#FFF0E8">🎯</div>
+      <div><div class="le-name">Goal / Impact</div><div class="le-desc">The long-term societal change</div></div>
+    </div>
+    <div class="lfa-element">
+      <div class="le-dot" style="background:#FFF8EC">🔄</div>
+      <div><div class="le-name">Outcomes</div><div class="le-desc">Behavioural change in each stakeholder</div></div>
+    </div>
+    <div class="lfa-element">
+      <div class="le-dot" style="background:#E8F5FE">📦</div>
+      <div><div class="le-name">Outputs</div><div class="le-desc">Tangible, quantified deliverables</div></div>
+    </div>
+    <div class="lfa-element">
+      <div class="le-dot" style="background:#FCE4EC">⚙️</div>
+      <div><div class="le-name">Activities</div><div class="le-desc">What your team actually does</div></div>
+    </div>
+    <div class="lfa-element">
+      <div class="le-dot" style="background:#D4F5EE">🧩</div>
+      <div><div class="le-name">Inputs / Resources</div><div class="le-desc">What you need to carry out activities</div></div>
+    </div>
+    <div class="lfa-element">
+      <div class="le-dot" style="background:#E0ECFF">📊</div>
+      <div><div class="le-name">Indicators &amp; MoV</div><div class="le-desc">How you'll know change is happening</div></div>
+    </div>
+    <div class="lfa-element">
+      <div class="le-dot" style="background:#EDE9FE">⚠️</div>
+      <div><div class="le-name">Assumptions &amp; Risks</div><div class="le-desc">What has to hold true — and what if it doesn't</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section class="philosophy" id="why">
+  <div class="philosophy-inner">
+    <div class="philosophy-quote">
+      "An LFA isn't a form to fill.<br/>It's a <span>shared theory of change</span> — made visible."
+    </div>
+    <div class="philosophy-body">
+      <p>Most LFA problems aren't about the document. They're about what the document reveals: unclear outcomes, unmeasurable indicators, assumptions no one has named yet.</p>
+      <p>At Shikshagraha, we believe <strong>the more refined and measurable your LFA, the more likely you are to implement your programme as intended</strong> — and to know, honestly, whether it's working.</p>
+      <p>This companion doesn't grade you. It's here to help you think more rigorously — and to support your M&amp;E from day one. Think of it as your design thinking partner, available whenever you need it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<div class="how-section">
+  <div class="section-label">How it works</div>
+  <div class="section-title">Four steps to a stronger LFA</div>
+  <div class="section-sub">Work through each section at your own pace. Each one builds toward a complete, fieldable framework.</div>
+  <div class="steps">
+    <div class="step" data-n="1">
+      <div class="step-n">Step 01</div>
+      <h4>Describe your intervention</h4>
+      <p>Start with your Goal, stakeholder cascade, and how the programme flows from state to school.</p>
+    </div>
+    <div class="step" data-n="2">
+      <div class="step-n">Step 02</div>
+      <h4>Define outcomes &amp; outputs</h4>
+      <p>State the behavioural changes you expect — at every level — and what your team will produce.</p>
+    </div>
+    <div class="step" data-n="3">
+      <div class="step-n">Step 03</div>
+      <h4>Build your M&amp;E spine</h4>
+      <p>Write SMART indicators with verified data sources — this is what makes monitoring possible in the field.</p>
+    </div>
+    <div class="step" data-n="4">
+      <div class="step-n">Step 04</div>
+      <h4>Name your risks</h4>
+      <p>Surface assumptions at every level and build mitigations — so your programme can hold its shape under pressure.</p>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- MAIN TOOL -->
+<div class="tool-wrap" id="tool">
+  <div class="tool-top">
+    <div class="tool-top-left">
+      <h2>LFA Diagnostic</h2>
+      <p>Fill each section and click Check — or complete all sections to generate a full health score.</p>
+    </div>
+    <div class="prog-wrap">
+      <span class="prog-label" id="prog-label">0 of 7 checked</span>
+      <div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+    </div>
+  </div>
+
+  <!-- S1: GOAL -->
+  <div class="acc" id="s1">
+    <div class="acc-head" onclick="toggle('s1')">
+      <div class="acc-icon" style="background:linear-gradient(135deg,#FFF0E8,#FFE0CC)">🎯</div>
+      <div class="acc-meta">
+        <h3>Goal / Impact</h3>
+        <p>The long-term societal change your programme contributes to</p>
+      </div>
+      <span class="acc-status" id="s1-status"></span>
+      <span class="acc-toggle">⌄</span>
+    </div>
+    <div class="acc-body">
+      <div class="field">
+        <div class="field-label">
+          Goal statement
+          <div class="tip"><button class="tip-trigger">?</button><div class="tip-box">A Goal describes the wider change your programme contributes to — not what your team does. It should be aspirational, mention who benefits, and exist at a level above your direct work.</div></div>
+        </div>
+        <div class="field-hint">E.g. "Improved quality of learning for upper primary students across the state, evidenced through deeper conceptual understanding and collaborative skills."</div>
+        <textarea id="f-goal" placeholder="Write your Goal / Impact statement..." rows="3"></textarea>
+        <div class="fb" id="fb-goal"></div>
+      </div>
+      <div class="field">
+        <div class="field-label">Who is the ultimate beneficiary?</div>
+        <div class="field-hint">Name the population this goal ultimately serves — be specific about geography or grade level if relevant.</div>
+        <input type="text" id="f-target" placeholder="E.g. upper primary students across 5 districts in Rajasthan..."/>
+        <div class="fb" id="fb-target"></div>
+      </div>
+      <button class="check-btn" onclick="checkGoal()">Check this section →</button>
+    </div>
+  </div>
+
+  <!-- S2: STAKEHOLDERS -->
+  <div class="acc" id="s2">
+    <div class="acc-head" onclick="toggle('s2')">
+      <div class="acc-icon" style="background:linear-gradient(135deg,#D4F5EE,#AAEEDD)">👥</div>
+      <div class="acc-meta">
+        <h3>Stakeholders &amp; Cascade</h3>
+        <p>Who is involved and how does the intervention flow through the system?</p>
+      </div>
+      <span class="acc-status" id="s2-status"></span>
+      <span class="acc-toggle">⌄</span>
+    </div>
+    <div class="acc-body">
+      <div class="field">
+        <div class="field-label">
+          List your stakeholders (one per line)
+          <div class="tip"><button class="tip-trigger">?</button><div class="tip-box">For a state-level programme, this typically runs: State body → District body → Block-level leaders → School leaders → Teachers → Students. Each level should have a clear role in the cascade.</div></div>
+        </div>
+        <div class="field-hint">List them from the highest system level down to the direct beneficiary, so the cascade is visible.</div>
+        <textarea id="f-stakeholders" placeholder="E.g.&#10;SCERT (State level — designs and leads)&#10;DIET (District level — trains and monitors)&#10;BRPs (Block level — supports schools)&#10;School leaders (enable teacher practice)&#10;Teachers (implement PBL)&#10;Students (learn through projects)" rows="7"></textarea>
+        <div class="fb" id="fb-stakeholders"></div>
+      </div>
+      <div class="field">
+        <div class="field-label">What is each stakeholder's primary role?</div>
+        <div class="field-hint">Briefly describe the role of each level in the cascade — train, monitor, implement, enable, etc.</div>
+        <input type="text" id="f-levels" placeholder="E.g. 5 levels — SCERT trains DIET, DIET supports BRPs, BRPs visit schools..."/>
+        <div class="fb" id="fb-levels"></div>
+      </div>
+      <button class="check-btn" onclick="checkStakeholders()">Check this section →</button>
+    </div>
+  </div>
+
+  <!-- S3: OUTCOMES -->
+  <div class="acc" id="s3">
+    <div class="acc-head" onclick="toggle('s3')">
+      <div class="acc-icon" style="background:linear-gradient(135deg,#FFF8EC,#FFE9B8)">🔄</div>
+      <div class="acc-meta">
+        <h3>Outcomes</h3>
+        <p>The behavioural changes you expect at each stakeholder level</p>
+      </div>
+      <span class="acc-status" id="s3-status"></span>
+      <span class="acc-toggle">⌄</span>
+    </div>
+    <div class="acc-body">
+      <div class="field">
+        <div class="field-label">
+          Outcome for your primary stakeholder
+          <div class="tip"><button class="tip-trigger">?</button><div class="tip-box">An outcome describes a change in behaviour, knowledge, or practice — not something your organisation does. "Teachers consistently implement PBL" is an outcome. "We will train teachers" is an activity.</div></div>
+        </div>
+        <div class="field-hint">What will your most important stakeholder do differently as a result of this programme?</div>
+        <textarea id="f-outcome1" placeholder="E.g. Teachers consistently plan and facilitate at least one complete PBL cycle per quarter, making student work visible to parents and school leaders..." rows="3"></textarea>
+        <div class="fb" id="fb-outcome1"></div>
+      </div>
+      <div class="field">
+        <div class="field-label">Intermediate outcome (for a mid-level stakeholder)</div>
+        <div class="field-hint">What does change look like for a DIET or BRP, for example — how do they behave differently?</div>
+        <textarea id="f-outcome-mid" placeholder="E.g. DIET faculty conduct regular school support visits and provide structured feedback to teachers on PBL implementation..." rows="3"></textarea>
+        <div class="fb" id="fb-outcome-mid"></div>
+      </div>
+      <div class="field">
+        <div class="field-label">Outcome for the end beneficiary</div>
+        <div class="field-hint">What changes for students (or the community)? Describe the capability or experience they gain.</div>
+        <textarea id="f-outcome2" placeholder="E.g. Students develop collaborative problem-solving skills and demonstrate conceptual understanding through completed projects..." rows="3"></textarea>
+        <div class="fb" id="fb-outcome2"></div>
+      </div>
+      <button class="check-btn" onclick="checkOutcomes()">Check this section →</button>
+    </div>
+  </div>
+
+  <!-- S4: OUTPUTS -->
+  <div class="acc" id="s4">
+    <div class="acc-head" onclick="toggle('s4')">
+      <div class="acc-icon" style="background:linear-gradient(135deg,#E0ECFF,#C0D8FF)">📦</div>
+      <div class="acc-meta">
+        <h3>Outputs</h3>
+        <p>The tangible, quantified results of your activities</p>
+      </div>
+      <span class="acc-status" id="s4-status"></span>
+      <span class="acc-toggle">⌄</span>
+    </div>
+    <div class="acc-body">
+      <div class="field">
+        <div class="field-label">
+          List your key outputs (one per line)
+          <div class="tip"><button class="tip-trigger">?</button><div class="tip-box">Outputs are the direct, tangible results of your activities — quantified and time-bound. "50 teachers trained" is an output. "Training conducted" is not. Outputs bridge what you do to the change you want.</div></div>
+        </div>
+        <div class="field-hint">Each output should have a number and a timeframe. These are what partners can verify at the end of a quarter or year.</div>
+        <textarea id="f-outputs" placeholder="E.g.&#10;4 district-level training workshops conducted by Q2&#10;3 classroom observation cycles completed per school by Year 1&#10;1 district-level Mela per cycle showcasing student work" rows="5"></textarea>
+        <div class="fb" id="fb-outputs"></div>
+      </div>
+      <button class="check-btn" onclick="checkOutputs()">Check this section →</button>
+    </div>
+  </div>
+
+  <!-- S5: ACTIVITIES & INPUTS -->
+  <div class="acc" id="s5">
+    <div class="acc-head" onclick="toggle('s5')">
+      <div class="acc-icon" style="background:linear-gradient(135deg,#FFE4EF,#FFC0D8)">⚙️</div>
+      <div class="acc-meta">
+        <h3>Activities &amp; Inputs / Resources</h3>
+        <p>What you will do — and what you need to do it</p>
+      </div>
+      <span class="acc-status" id="s5-status"></span>
+      <span class="acc-toggle">⌄</span>
+    </div>
+    <div class="acc-body">
+      <div class="field">
+        <div class="field-label">
+          List your key activities (one per line)
+          <div class="tip"><button class="tip-trigger">?</button><div class="tip-box">Activities are what your organisation actually does — the work your team carries out. "Conduct quarterly teacher training" is an activity. Make sure they are specific enough to be assigned to a person and put in a calendar.</div></div>
+        </div>
+        <div class="field-hint">These should be concrete enough that a field coordinator knows what to schedule and plan for.</div>
+        <textarea id="f-activities" placeholder="E.g.&#10;Conduct quarterly PBL training workshops for teachers&#10;Facilitate monthly BRP cluster meetings&#10;Conduct school support visits with classroom observation&#10;Organise half-yearly district Mela for student showcase&#10;Conduct end-of-cycle reflection meetings with DIET" rows="6"></textarea>
+        <div class="fb" id="fb-activities"></div>
+      </div>
+      <div class="field">
+        <div class="field-label">
+          Inputs / Resources required
+          <div class="tip"><button class="tip-trigger">?</button><div class="tip-box">Inputs are everything you need to carry out your activities — people, materials, finances, time. Named inputs make your programme realistic and help partners plan. "3 full-time programme coordinators" is better than "staff."</div></div>
+        </div>
+        <div class="field-hint">List human, material, and financial resources needed. The more specific, the more useful for planning and sustainability conversations.</div>
+        <textarea id="f-inputs" placeholder="E.g.&#10;Programme team: 1 state lead, 5 district coordinators&#10;SCERT and DIET faculty time (at least 2 days/month)&#10;Training materials and PBL resource kits for each school&#10;Budget for Mela events and travel" rows="4"></textarea>
+        <div class="fb" id="fb-inputs"></div>
+      </div>
+      <button class="check-btn" onclick="checkActivities()">Check this section →</button>
+    </div>
+  </div>
+
+  <!-- S6: INDICATORS -->
+  <div class="acc" id="s6">
+    <div class="acc-head" onclick="toggle('s6')">
+      <div class="acc-icon" style="background:linear-gradient(135deg,#EDE9FE,#D8D0FF)">📊</div>
+      <div class="acc-meta">
+        <h3>Indicators &amp; Means of Verification</h3>
+        <p>How you'll know change is happening — and where data will come from</p>
+      </div>
+      <span class="acc-status" id="s6-status"></span>
+      <span class="acc-toggle">⌄</span>
+    </div>
+    <div class="acc-body">
+      <div class="field">
+        <div class="field-label">
+          Write your strongest indicator
+          <div class="tip"><button class="tip-trigger">?</button><div class="tip-box">A SMART indicator has: a number or percentage, a direction of change, and a timeframe. "70% of teachers implementing at least one PBL cycle per quarter by Q3" is SMART. "Number of teachers trained" is not.</div></div>
+        </div>
+        <div class="field-hint">Your indicator should be specific enough that a field coordinator in any district can check it — without needing to interpret or guess.</div>
+        <textarea id="f-indicator" placeholder="E.g. 70% of teachers in programme schools implement at least one complete PBL cycle per quarter, as evidenced by classroom observation by Q3..." rows="3"></textarea>
+        <div class="fb" id="fb-indicator"></div>
+      </div>
+      <div class="field">
+        <div class="field-label">Means of Verification (MoV)</div>
+        <div class="field-hint">Name the specific data source — the actual form, register, or tool someone will use to collect this data. Vague MoVs ("monitoring records") leave M&amp;E teams guessing.</div>
+        <input type="text" id="f-mov" placeholder="E.g. Classroom observation protocol (Shikshagraha Form 3), teacher reflection journals, training attendance registers..."/>
+        <div class="fb" id="fb-mov"></div>
+      </div>
+      <button class="check-btn" onclick="checkIndicators()">Check this section →</button>
+    </div>
+  </div>
+
+  <!-- S7: ASSUMPTIONS -->
+  <div class="acc" id="s7">
+    <div class="acc-head" onclick="toggle('s7')">
+      <div class="acc-icon" style="background:linear-gradient(135deg,#FFF8EC,#FDECC8)">⚠️</div>
+      <div class="acc-meta">
+        <h3>Assumptions &amp; Risks</h3>
+        <p>What needs to hold true — and what happens when it doesn't?</p>
+      </div>
+      <span class="acc-status" id="s7-status"></span>
+      <span class="acc-toggle">⌄</span>
+    </div>
+    <div class="acc-body">
+      <div class="field">
+        <div class="field-label">
+          List your assumptions (one per line)
+          <div class="tip"><button class="tip-trigger">?</button><div class="tip-box">Assumptions are conditions outside your control that need to hold for the programme to work. Good ones are specific — "Key district officials won't be transferred mid-year" is better than "the system will be stable." Name at least one assumption at each stakeholder level.</div></div>
+        </div>
+        <div class="field-hint">Think at every level — state, district, school, and within your own team. What has to be true for your logic to hold?</div>
+        <textarea id="f-assumptions" placeholder="E.g.&#10;State priorities for PBL remain consistent through the programme period&#10;DIET faculty have 2+ days/month for programme activities&#10;Key officials are not transferred at critical phases&#10;School leaders support teacher participation in trainings&#10;Teachers have adequate planning time within school hours" rows="6"></textarea>
+        <div class="fb" id="fb-assumptions"></div>
+      </div>
+      <div class="field">
+        <div class="field-label">Mitigations — what will you do if assumptions don't hold?</div>
+        <div class="field-hint">Assumptions without mitigations are just disclaimers. At scale, you need a plan. Try: "If [assumption fails], we will [action]."</div>
+        <textarea id="f-mitigation" placeholder="E.g.&#10;If key officials are transferred — maintain documentation so knowledge is not person-dependent, conduct orientation for incoming officials&#10;If DIET time is constrained — shift some training to virtual formats or integrate into existing review meetings" rows="4"></textarea>
+        <div class="fb" id="fb-mitigation"></div>
+      </div>
+      <button class="check-btn" onclick="checkAssumptions()">Check this section →</button>
+    </div>
+  </div>
+
+  <!-- LFA COMPLETENESS CHECKLIST -->
+  <div class="completeness-wrap">
+    <div class="completeness-header">
+      <div class="completeness-dot"></div>
+      <div class="section-label" style="margin-bottom:0">LFA Completeness Check</div>
+    </div>
+    <p style="font-size:13px; color:var(--mid); margin-bottom:18px; margin-top:8px;">Tick each element that is clearly defined in your LFA document. This is separate from the section scores above — it helps you verify that nothing is missing.</p>
+    <div class="checklist-grid" id="completeness-grid">
+      <div class="check-item" onclick="toggleCheck(this)" data-key="c1"><span class="check-box"></span> Goal / Impact statement</div>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="c2"><span class="check-box"></span> Stakeholder cascade defined</div>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="c3"><span class="check-box"></span> Outcomes for each level</div>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="c4"><span class="check-box"></span> SMART Outputs (quantified + time-bound)</div>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="c5"><span class="check-box"></span> Activities listed and assigned</div>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="c6"><span class="check-box"></span> Inputs / Resources specified</div>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="c7"><span class="check-box"></span> SMART Indicators with MoV</div>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="c8"><span class="check-box"></span> Assumptions &amp; Mitigations included</div>
+    </div>
+    <div id="completeness-fb" style="font-size:13px; color:var(--mid); margin-top:6px;"></div>
+  </div>
+
+  <!-- GENERATE SCORE -->
+  <div class="generate-block">
+    <p>Complete all seven sections above, then generate your full LFA health score with AI-powered analysis.</p>
+    <button class="btn-primary" onclick="runAll()" style="font-size:15px; padding:16px 44px;">
+      Generate full health score →
+    </button>
+  </div>
+
+  <!-- SCORE PANEL -->
+  <div class="score-panel" id="score-panel">
+    <div class="score-top">
+      <div class="score-ring">
+        <span class="score-n" id="score-num">—</span>
+        <span class="score-d">/ 7</span>
+      </div>
+      <div class="score-right">
+        <span class="score-badge" id="score-badge"></span>
+        <h2 id="score-title">Your LFA Health Report</h2>
+        <p id="score-desc"></p>
+      </div>
+    </div>
+    <div class="score-breakdown" id="score-items"></div>
+    <div class="score-actions">
+      <button class="btn-restart" onclick="restart()">↩ Start over</button>
+      <button class="btn-export" onclick="exportReport()">↓ Download report</button>
+    </div>
+
+    <!-- AI COMPANION -->
+    <div class="ai-banner">
+      <div class="ai-icon">✦</div>
+      <div class="ai-body" style="flex:1;">
+        <h4>Shikshagraha LFA Companion — AI Analysis</h4>
+        <p>Get a contextual review of your LFA from an AI trained in programme design for education. It will surface the most critical gaps and suggest how to strengthen your logic chain before sharing with partners.</p>
+        <div class="ai-result" id="ai-result"></div>
+        <button class="btn-ai" id="ai-btn" onclick="runAI()">✦ Get AI analysis of my LFA</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-brand">Shikshagraha LFA Companion</div>
+  <div class="footer-sub">
+    Built to strengthen programme design in India's education sector.<br/>
+    A strong LFA is the foundation of every programme that reaches every school.
+  </div>
+</footer>
+
+<script>
+// ── State ─────────────────────────────────────────────────────────────────────
+const state = { s1:null, s2:null, s3:null, s4:null, s5:null, s6:null, s7:null };
+const labels = {
+  s1: "Goal / Impact",
+  s2: "Stakeholders & Cascade",
+  s3: "Outcomes",
+  s4: "Outputs",
+  s5: "Activities & Inputs",
+  s6: "Indicators & MoV",
+  s7: "Assumptions & Risks"
+};
+const completenessState = {};
+
+// ── Toggle accordion ──────────────────────────────────────────────────────────
+function toggle(id) { document.getElementById(id).classList.toggle('open'); }
+
+// ── Completeness checklist ────────────────────────────────────────────────────
+function toggleCheck(el) {
+  el.classList.toggle('checked');
+  const box = el.querySelector('.check-box');
+  box.textContent = el.classList.contains('checked') ? '✓' : '';
+  const key = el.getAttribute('data-key');
+  completenessState[key] = el.classList.contains('checked');
+  updateCompletenessFb();
+}
+function updateCompletenessFb() {
+  const checked = Object.values(completenessState).filter(Boolean).length;
+  const fb = document.getElementById('completeness-fb');
+  if (checked === 8) {
+    fb.style.color = 'var(--good)';
+    fb.textContent = '✓ All 8 LFA elements are present — your framework is complete.';
+  } else if (checked >= 6) {
+    fb.style.color = 'var(--warn)';
+    fb.textContent = `${checked}/8 elements present — almost complete. Make sure the missing elements are defined before sharing.`;
+  } else if (checked > 0) {
+    fb.style.color = 'var(--bad)';
+    fb.textContent = `${checked}/8 elements present — several key elements are missing. Review each unchecked item above.`;
+  } else {
+    fb.style.color = 'var(--muted)';
+    fb.textContent = '';
+  }
+}
+
+// ── Feedback helper ───────────────────────────────────────────────────────────
+function setFb(id, type, icon, msg) {
+  const el = document.getElementById(id);
+  el.className = `fb ${type} show`;
+  el.innerHTML = `<span class="fb-icon">${icon}</span><span>${msg}</span>`;
+}
+function clearFb(id) { const el = document.getElementById(id); el.className = 'fb'; el.innerHTML = ''; }
+
+function setStatus(sid, type) {
+  const el = document.getElementById(`${sid}-status`);
+  if (type === 'good') { el.textContent = '✓ Strong'; el.style.cssText = 'background:rgba(14,138,115,0.12);color:#094F41;font-weight:700'; }
+  else if (type === 'warn') { el.textContent = '⚡ Needs work'; el.style.cssText = 'background:rgba(179,98,0,0.1);color:#5A3300;font-weight:700'; }
+  else if (type === 'bad') { el.textContent = '✗ Incomplete'; el.style.cssText = 'background:rgba(176,28,28,0.1);color:#5A0000;font-weight:700'; }
+}
+
+function updateProgress() {
+  const done = Object.values(state).filter(v => v !== null).length;
+  document.getElementById('prog-label').textContent = `${done} of 7 checked`;
+  document.getElementById('prog-fill').style.width = `${(done/7)*100}%`;
+}
+
+// ── Helpers ───────────────────────────────────────────────────────────────────
+const wc = s => s.trim().split(/\s+/).filter(Boolean).length;
+const hasNum = s => /\d/.test(s);
+const hasTime = s => /\b(q[1-4]|quarter|year|month|week|by|end of|annual|yearly|cycle)\b/i.test(s);
+const isActivity = s => /\b(conduct|train|organise|organize|hold|run|deliver|provide|facilitate|develop|create|build|support|establish|implement|plan)\b/i.test(s);
+const lineCount = s => s.split('\n').filter(l => l.trim().length > 2).length;
+
+// ── S1: Goal ──────────────────────────────────────────────────────────────────
+function checkGoal() {
+  const goal = document.getElementById('f-goal').value.trim();
+  const target = document.getElementById('f-target').value.trim();
+  let issues = [];
+
+  if (!goal) { setFb('fb-goal','error','✗','Please write a Goal statement before checking.'); state.s1='bad'; setStatus('s1','bad'); updateProgress(); return; }
+
+  const words = wc(goal);
+  if (words < 8) { setFb('fb-goal','error','✗','Your goal is too brief. A strong goal names who benefits, what changes, and at what scale — usually 15–30 words.'); issues.push('short'); }
+  else if (isActivity(goal)) { setFb('fb-goal','warn','⚡','This reads like an activity ("conduct", "train", "deliver") rather than a goal. A goal describes a societal change — the world after your programme works. Try: "Improved quality of…" or "All students in… develop…"'); issues.push('activity'); }
+  else if (words < 15) { setFb('fb-goal','warn','⚡','Your goal could be more specific. Add who benefits (students? teachers? communities?) and what kind of change — conceptual understanding, collaborative skills, learning outcomes, etc.'); issues.push('vague'); }
+  else { setFb('fb-goal','good','✓',`Strong — ${words} words, clearly describes a change. Make sure it's aspirational but achievable within your programme's scope.`); }
+
+  if (!target) { setFb('fb-target','warn','⚡','Name the ultimate beneficiary — how many students, in which districts or states, at which grade levels? Specificity here sharpens your entire LFA.'); issues.push('no target'); }
+  else if (wc(target) < 4) { setFb('fb-target','info','ℹ','Try to be more specific — include geography, grade level, or scale if relevant.'); }
+  else { setFb('fb-target','good','✓','Good — a named beneficiary group grounds your goal and makes it easier to track impact.'); }
+
+  state.s1 = issues.length === 0 ? 'good' : issues.includes('short') || issues.includes('activity') ? 'warn' : 'warn';
+  setStatus('s1', state.s1); updateProgress();
+}
+
+// ── S2: Stakeholders ──────────────────────────────────────────────────────────
+function checkStakeholders() {
+  const stk = document.getElementById('f-stakeholders').value.trim();
+  const levels = document.getElementById('f-levels').value.trim();
+  let issues = [];
+
+  if (!stk) { setFb('fb-stakeholders','error','✗','Please list your stakeholders.'); state.s2='bad'; setStatus('s2','bad'); updateProgress(); return; }
+
+  const lines = lineCount(stk);
+  if (lines < 3) { setFb('fb-stakeholders','warn','⚡','Only a few stakeholders listed. State programmes typically have 4–6 levels: state body, district body, block leaders, school leaders, teachers, students. Missing levels often means missing outcomes.'); issues.push('few'); }
+  else if (lines >= 4) { setFb('fb-stakeholders','good','✓',`${lines} stakeholder levels — good cascade coverage. Make sure each level has a distinct role and clear accountability.`); }
+  else { setFb('fb-stakeholders','info','ℹ',`${lines} levels visible. Consider whether block-level actors or school leaders need to be named explicitly.`); }
+
+  if (!levels) { setFb('fb-levels','warn','⚡','Describe each level\'s role — even briefly. This makes it clear how the cascade actually works and who is responsible at each layer.'); issues.push('no roles'); }
+  else { setFb('fb-levels','good','✓','Good — roles described. Now check: are these roles realistic given your organisation\'s actual footprint and partner relationships?'); }
+
+  state.s2 = issues.length === 0 ? 'good' : 'warn'; setStatus('s2', state.s2); updateProgress();
+}
+
+// ── S3: Outcomes ──────────────────────────────────────────────────────────────
+function checkOutcomes() {
+  const o1 = document.getElementById('f-outcome1').value.trim();
+  const omid = document.getElementById('f-outcome-mid').value.trim();
+  const o2 = document.getElementById('f-outcome2').value.trim();
+  let issues = [];
+
+  if (!o1) { setFb('fb-outcome1','error','✗','Please describe the outcome for your primary stakeholder.'); state.s3='bad'; setStatus('s3','bad'); updateProgress(); return; }
+
+  if (isActivity(o1)) { setFb('fb-outcome1','warn','⚡','This reads like an activity, not an outcome. Outcomes describe what a person or group does differently — their changed behaviour, not what your team does. Try starting with: "Teachers consistently…" or "DIET faculty regularly…"'); issues.push('activity'); }
+  else if (wc(o1) < 10) { setFb('fb-outcome1','warn','⚡','A bit brief. A strong outcome names the stakeholder, describes the behaviour change, and includes some sense of frequency or quality. E.g. "Teachers consistently plan and facilitate…"'); issues.push('short'); }
+  else { setFb('fb-outcome1','good','✓','Good — this describes a behaviour change. Make sure it\'s actually observable — a field coordinator should be able to recognise when this outcome is happening.'); }
+
+  if (!omid) { setFb('fb-outcome-mid','warn','⚡','Add an intermediate outcome — what changes for district or block-level actors? Without this, your cascade has a gap between the state and the school.'); issues.push('no mid'); }
+  else if (isActivity(omid)) { setFb('fb-outcome-mid','warn','⚡','Check whether this is an activity or a change in behaviour. Intermediate outcomes describe how mid-level actors (e.g. DIET faculty) behave differently, not just what activities they carry out.'); issues.push('activity-mid'); }
+  else { setFb('fb-outcome-mid','good','✓','Good intermediate outcome — this connects your primary stakeholder to the end beneficiary in your logic chain.'); }
+
+  if (!o2) { setFb('fb-outcome2','warn','⚡','Add the end beneficiary outcome. If your programme reaches students through teachers, what actually changes for students? This is often the most important — and hardest to write — outcome in the LFA.'); issues.push('no end'); }
+  else if (isActivity(o2)) { setFb('fb-outcome2','warn','⚡','This reads like an activity. The end beneficiary outcome should describe the change in students\' (or community\'s) capabilities, knowledge, or experience.'); issues.push('activity-end'); }
+  else { setFb('fb-outcome2','good','✓','Good — you have a clear end beneficiary outcome. This is what your programme ultimately exists to achieve. Make sure your indicators connect to this.'); }
+
+  state.s3 = issues.length === 0 ? 'good' : 'warn'; setStatus('s3', state.s3); updateProgress();
+}
+
+// ── S4: Outputs ───────────────────────────────────────────────────────────────
+function checkOutputs() {
+  const outputs = document.getElementById('f-outputs').value.trim();
+  let issues = [];
+
+  if (!outputs) { setFb('fb-outputs','error','✗','Please list your outputs.'); state.s4='bad'; setStatus('s4','bad'); updateProgress(); return; }
+
+  const lines = lineCount(outputs);
+  const hasNumbers = hasNum(outputs);
+  const hasTimes = hasTime(outputs);
+
+  if (!hasNumbers && !hasTimes) {
+    setFb('fb-outputs','warn','⚡','Outputs need to be quantified and time-bound. Add numbers (how many?) and timeframes (by when?). E.g. "4 training workshops conducted by Q2" not "Training workshops conducted."');
+    issues.push('not quantified');
+  } else if (!hasNumbers) {
+    setFb('fb-outputs','warn','⚡','Add numbers to your outputs — how many trainings, how many schools, how many teachers? Quantified outputs are what partners and funders can verify.');
+    issues.push('no numbers');
+  } else if (!hasTimes) {
+    setFb('fb-outputs','warn','⚡','Add timeframes — "by Q2", "by Year 1", "per cycle." Without them, outputs can\'t anchor your work plan or monitoring calendar.');
+    issues.push('no time');
+  } else if (lines < 2) {
+    setFb('fb-outputs','info','ℹ','You have one output. Most programmes need 3–6 to fully capture what\'s delivered. Consider: training events, observation cycles, district showcases, materials produced.');
+    issues.push('few');
+  } else {
+    setFb('fb-outputs','good','✓',`${lines} outputs, with numbers and timeframes — strong. Now check: do these outputs, if delivered, actually lead to your stated outcomes? That\'s the key logic test.`);
+  }
+
+  state.s4 = issues.length === 0 ? 'good' : 'warn'; setStatus('s4', state.s4); updateProgress();
+}
+
+// ── S5: Activities & Inputs ────────────────────────────────────────────────────
+function checkActivities() {
+  const acts = document.getElementById('f-activities').value.trim();
+  const inputs = document.getElementById('f-inputs').value.trim();
+  let issues = [];
+
+  if (!acts) { setFb('fb-activities','error','✗','Please list your key activities.'); state.s5='bad'; setStatus('s5','bad'); updateProgress(); return; }
+
+  const actLines = lineCount(acts);
+  if (actLines < 3) { setFb('fb-activities','warn','⚡','Only a few activities listed. Think across the programme cycle — training, observation, reflection, showcases, stakeholder management. Most programmes have 5–8 core activities.'); issues.push('few acts'); }
+  else if (!isActivity(acts)) { setFb('fb-activities','warn','⚡','Check that these are activities (things your team does) rather than outcomes or outputs. Activities use action verbs: conduct, facilitate, organise, develop, support.'); issues.push('not acts'); }
+  else { setFb('fb-activities','good','✓',`${actLines} activities — good coverage. Make sure each is specific enough to schedule and assign to someone on your team.`); }
+
+  if (!inputs) { setFb('fb-inputs','warn','⚡','List your inputs — human, material, financial. This makes your programme realistic and helps partners understand what\'s needed. "Staff" isn\'t specific enough; "1 state lead, 5 district coordinators" is.'); issues.push('no inputs'); }
+  else if (wc(inputs) < 10) { setFb('fb-inputs','info','ℹ','Inputs could be more specific. Name roles (not just "team"), materials (not just "resources"), and budget lines where possible.'); }
+  else { setFb('fb-inputs','good','✓','Good — named inputs. Now ask: are these inputs realistic and available? Inputs that can\'t be secured become assumptions or risks.'); }
+
+  state.s5 = issues.length === 0 ? 'good' : 'warn'; setStatus('s5', state.s5); updateProgress();
+}
+
+// ── S6: Indicators ────────────────────────────────────────────────────────────
+function checkIndicators() {
+  const ind = document.getElementById('f-indicator').value.trim();
+  const mov = document.getElementById('f-mov').value.trim();
+  let issues = [];
+
+  if (!ind) { setFb('fb-indicator','error','✗','Please write at least one indicator.'); state.s6='bad'; setStatus('s6','bad'); updateProgress(); return; }
+
+  const hasPct = /%|percent|proportion|ratio/i.test(ind);
+  const hasN = hasNum(ind);
+  const hasT = hasTime(ind);
+
+  if (!hasN) { setFb('fb-indicator','warn','⚡','Your indicator has no number or percentage. SMART indicators are measurable — they need a target (e.g. "70%", "at least 3 cycles", "all schools"). Without this, you can\'t know if you\'ve met the indicator.'); issues.push('no num'); }
+  else if (!hasT) { setFb('fb-indicator','warn','⚡','Add a timeframe to your indicator — "by Q3", "by end of Year 1", "per quarter." Indicators without timeframes can\'t anchor your monitoring plan.'); issues.push('no time'); }
+  else { setFb('fb-indicator','good','✓','Strong indicator — measurable and time-bound. Now check: does this actually measure the outcome you care about, or just a proxy for it? The best indicators are directly observable.'); }
+
+  if (!mov) { setFb('fb-mov','warn','⚡','Add a Means of Verification. Who will collect this data, using which tool or form? Without a named MoV, monitoring stays theoretical.'); issues.push('no mov'); }
+  else if (wc(mov) < 5) { setFb('fb-mov','info','ℹ','Try to be more specific — name the actual form, register, or protocol (e.g. "Shikshagraha Observation Form 3"). Vague MoVs ("monitoring records") are hard to act on.'); }
+  else { setFb('fb-mov','good','✓','Good MoV — you\'ve named a specific source. Now ask: who is responsible for collecting and reviewing this data in the field?'); }
+
+  state.s6 = issues.length === 0 ? 'good' : 'warn'; setStatus('s6', state.s6); updateProgress();
+}
+
+// ── S7: Assumptions ───────────────────────────────────────────────────────────
+function checkAssumptions() {
+  const assum = document.getElementById('f-assumptions').value.trim();
+  const mit = document.getElementById('f-mitigation').value.trim();
+  let issues = [];
+
+  if (!assum) { setFb('fb-assumptions','error','✗','Please list your assumptions.'); state.s7='bad'; setStatus('s7','bad'); updateProgress(); return; }
+  const lines = lineCount(assum);
+  if (lines < 2) { setFb('fb-assumptions','warn','⚡','Only one assumption listed. Think at every stakeholder level — what has to hold true at state level, at DIET level, at school level, and within your own team? Most programmes have 4–6 meaningful assumptions.'); issues.push('few'); }
+  else if (lines >= 4) { setFb('fb-assumptions','good','✓',`${lines} assumptions — good coverage. Make sure each is specific enough to act on. "The system will be stable" is too vague; "key officials won't be transferred mid-year" is specific.`); }
+  else { setFb('fb-assumptions','info','ℹ',`${lines} assumptions listed. Consider whether you have at least one for each major stakeholder level.`); issues.push('consider more'); }
+
+  if (!mit) { setFb('fb-mitigation','warn','⚡','Assumptions without mitigations are just disclaimers. At scale, you need a plan for when they don\'t hold. Add at least one: "If X, we will Y."'); issues.push('no mitigation'); }
+  else if (wc(mit) < 10) { setFb('fb-mitigation','info','ℹ','Try being more specific. A strong mitigation names the actual action your team will take — e.g. "build documentation systems so knowledge is not person-dependent."'); }
+  else { setFb('fb-mitigation','good','✓','Good — you have a plan for when things don\'t go as expected. This is what separates an LFA that\'s useful for risk management from one that just ticks a box.'); }
+
+  state.s7 = issues.length === 0 ? 'good' : 'warn'; setStatus('s7', state.s7); updateProgress();
+}
+
+// ── Run all ───────────────────────────────────────────────────────────────────
+function runAll() {
+  checkGoal(); checkStakeholders(); checkOutcomes(); checkOutputs();
+  checkActivities(); checkIndicators(); checkAssumptions();
+  ['s1','s2','s3','s4','s5','s6','s7'].forEach(id => document.getElementById(id).classList.add('open'));
+
+  const vals = Object.values(state);
+  const good = vals.filter(v => v==='good').length;
+
+  document.getElementById('score-num').textContent = good;
+  const panel = document.getElementById('score-panel');
+  const badge = document.getElementById('score-badge');
+  const title = document.getElementById('score-title');
+  const desc  = document.getElementById('score-desc');
+
+  if (good >= 6) {
+    badge.textContent = 'LFA Champion 🏆'; badge.className = 'score-badge badge-champion';
+    title.textContent = 'Your LFA is in strong shape.';
+    desc.textContent = 'Most elements are well-formed and measurable. Review any remaining warnings and you\'ll have an LFA that a partner can pick up and use — independently, at scale.';
+  } else if (good >= 4) {
+    badge.textContent = 'LFA Practitioner ⚡'; badge.className = 'score-badge badge-practitioner';
+    title.textContent = 'Solid foundation — a few things to tighten.';
+    desc.textContent = 'The core logic is there, but some elements need strengthening before this LFA is ready to hand to district partners or use as the basis for monitoring. Focus on the sections marked ⚡ first.';
+  } else {
+    badge.textContent = 'LFA in Progress 🌱'; badge.className = 'score-badge badge-beginner';
+    title.textContent = 'Your LFA needs significant strengthening.';
+    desc.textContent = 'Don\'t be discouraged — this is exactly why the companion exists. Start with the sections marked ✗, then work through the warnings. A stronger LFA is one conversation at a time.';
+  }
+
+  const items = document.getElementById('score-items');
+  items.innerHTML = '';
+  Object.entries(state).forEach(([key, val]) => {
+    const div = document.createElement('div'); div.className = 'si';
+    const cls = val==='good' ? 'si-ok' : val==='warn' ? 'si-warn' : 'si-bad';
+    const txt = val==='good' ? '✓ Strong' : val==='warn' ? '⚡ Needs work' : '✗ Incomplete';
+    div.innerHTML = `<span class="si-label">${labels[key]}</span><span class="si-val ${cls}">${txt}</span>`;
+    items.appendChild(div);
+  });
+
+  panel.classList.add('show');
+  setTimeout(() => panel.scrollIntoView({ behavior:'smooth', block:'start' }), 100);
+}
+
+// ── AI Analysis ───────────────────────────────────────────────────────────────
+async function runAI() {
+  const btn = document.getElementById('ai-btn');
+  const result = document.getElementById('ai-result');
+  btn.disabled = true; btn.textContent = '✦ Analysing your LFA…';
+
+  const goal = document.getElementById('f-goal').value.trim();
+  const stk = document.getElementById('f-stakeholders').value.trim();
+  const o1 = document.getElementById('f-outcome1').value.trim();
+  const omid = document.getElementById('f-outcome-mid').value.trim();
+  const o2 = document.getElementById('f-outcome2').value.trim();
+  const outputs = document.getElementById('f-outputs').value.trim();
+  const acts = document.getElementById('f-activities').value.trim();
+  const inputs = document.getElementById('f-inputs').value.trim();
+  const ind = document.getElementById('f-indicator').value.trim();
+  const mov = document.getElementById('f-mov').value.trim();
+  const assum = document.getElementById('f-assumptions').value.trim();
+  const mit = document.getElementById('f-mitigation').value.trim();
+
+  const prompt = `You are an expert in programme design and Logical Framework Analysis (LFA) for education NGOs in India. The user has filled in parts of an LFA for a state-level education intervention (project-based learning, cascading structure from SCERT to districts to schools).
+
+Here is what they've submitted:
+
+GOAL: ${goal || '[not provided]'}
+ULTIMATE BENEFICIARY: ${document.getElementById('f-target').value.trim() || '[not provided]'}
+STAKEHOLDERS / CASCADE: ${stk || '[not provided]'}
+PRIMARY STAKEHOLDER OUTCOME: ${o1 || '[not provided]'}
+INTERMEDIATE OUTCOME (mid-level): ${omid || '[not provided]'}
+END BENEFICIARY OUTCOME: ${o2 || '[not provided]'}
+OUTPUTS: ${outputs || '[not provided]'}
+ACTIVITIES: ${acts || '[not provided]'}
+INPUTS / RESOURCES: ${inputs || '[not provided]'}
+INDICATOR: ${ind || '[not provided]'}
+MEANS OF VERIFICATION: ${mov || '[not provided]'}
+ASSUMPTIONS: ${assum || '[not provided]'}
+MITIGATIONS: ${mit || '[not provided]'}
+
+Please provide a thoughtful, warm, constructive analysis (3-5 sentences) focusing on:
+1. The single most important gap in this LFA's logic chain
+2. One specific, actionable suggestion to strengthen it
+3. What is working well
+
+Write in a collegial, supportive tone — like a senior programme design colleague sharing feedback over a conversation. Avoid bullet points. Keep it to 120–150 words.`;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        messages: [{ role: 'user', content: prompt }]
+      })
+    });
+    const data = await res.json();
+    const text = data.content?.map(c => c.text || '').join('') || 'Unable to generate analysis.';
+    result.textContent = text;
+    result.classList.add('show');
+    btn.textContent = '✦ Regenerate analysis';
+    btn.disabled = false;
+  } catch(e) {
+    result.textContent = 'Analysis unavailable right now. Please try again in a moment.';
+    result.classList.add('show');
+    btn.textContent = '✦ Try again';
+    btn.disabled = false;
+  }
+}
+
+// ── Restart ───────────────────────────────────────────────────────────────────
+function restart() {
+  ['f-goal','f-target','f-stakeholders','f-levels','f-outcome1','f-outcome-mid','f-outcome2',
+   'f-outputs','f-activities','f-inputs','f-indicator','f-mov','f-assumptions','f-mitigation']
+    .forEach(id => { document.getElementById(id).value = ''; });
+  ['fb-goal','fb-target','fb-stakeholders','fb-levels','fb-outcome1','fb-outcome-mid','fb-outcome2',
+   'fb-outputs','fb-activities','fb-inputs','fb-indicator','fb-mov','fb-assumptions','fb-mitigation']
+    .forEach(id => clearFb(id));
+  Object.keys(state).forEach(k => state[k]=null);
+  ['s1','s2','s3','s4','s5','s6','s7'].forEach(id => {
+    document.getElementById(`${id}-status`).textContent='';
+    document.getElementById(`${id}-status`).style.cssText='';
+    document.getElementById(id).classList.remove('open');
+  });
+  document.querySelectorAll('.check-item').forEach(el => {
+    el.classList.remove('checked');
+    el.querySelector('.check-box').textContent='';
+  });
+  Object.keys(completenessState).forEach(k => delete completenessState[k]);
+  document.getElementById('completeness-fb').textContent='';
+  document.getElementById('score-panel').classList.remove('show');
+  document.getElementById('ai-result').classList.remove('show');
+  updateProgress();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── Export ────────────────────────────────────────────────────────────────────
+function exportReport() {
+  const lines = [
+    'LFA HEALTH REPORT — Shikshagraha LFA Companion',
+    '='.repeat(50), '',
+    'SECTION SCORES:',
+  ];
+  Object.entries(state).forEach(([k,v]) => {
+    const s = v==='good' ? '✓ Strong' : v==='warn' ? '⚡ Needs work' : '✗ Incomplete';
+    lines.push(`  ${labels[k]}: ${s}`);
+  });
+  lines.push('', 'LFA COMPLETENESS CHECK:');
+  document.querySelectorAll('.check-item').forEach(el => {
+    const checked = el.classList.contains('checked') ? '✓' : '☐';
+    lines.push(`  ${checked} ${el.textContent.trim()}`);
+  });
+  lines.push('', '─'.repeat(50));
+  lines.push('Generated by Shikshagraha LFA Companion');
+  const blob = new Blob([lines.join('\n')], { type:'text/plain' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = 'lfa-health-report.txt'; a.click();
+}
+</script>
+</body>
+</html>
